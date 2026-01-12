@@ -1,0 +1,65 @@
+.notfound-route {
+  display: flex;
+  min-height: 100vh;
+}
+
+.not-found-container {
+  flex-grow: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.not-found-img {
+  width: auto;
+  max-width: 320px;
+  height: auto;
+  margin-bottom: 24px;
+}
+
+.not-found-heading {
+  font-family: 'Roboto';
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.not-found-text {
+  font-family: 'Roboto';
+  font-size: 14px;
+  max-width: 420px;
+  line-height: 1.6;
+}
+
+@media screen and (max-width: 767px) {
+  .not-found-img {
+    width: 220px;
+  }
+
+  .not-found-heading {
+    font-size: 20px;
+  }
+
+  .not-found-text {
+    font-size: 13px;
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 991px) {
+  .not-found-img {
+    width: 260px;
+  }
+}
+
+@media screen and (min-width: 992px) {
+  .not-found-img {
+    width: 320px;
+  }
+
+  .not-found-heading {
+    font-size: 26px;
+  }
+}

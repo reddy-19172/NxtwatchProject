@@ -1,25 +1,99 @@
-import logo from './logo.svg';
-import './App.css';
+import {Component} from 'react'
+import {Switch, Route, Redirect} from 'react-router-dom'
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+import Login from './components/Login'
+import Home from './components/Home'
+import Trending from './components/Trending'
+import Gaming from './components/Gaming'
+import SavedVideos from './components/SavedVideos'
+import VideoItemDetails from './components/VideoItemDetails'
+import NotFound from './components/NotFound'
+import ProtectedRoute from './components/ProtectedRoute'
+
+import ThemeContext from './context/ThemeContext'
+import SavedVideosContext from './context/SavedVideosContext'
+
+class App extends Component {
+  state = {
+    isDarkTheme: false,
+    savedVideos: [],
+  }
+
+  toggleTheme = () => {
+    this.setState(prevState => ({
+      isDarkTheme: !prevState.isDarkTheme,
+    }))
+  }
+
+  addVideo = video => {
+    this.setState(prevState => {
+      const isAlreadySaved = prevState.savedVideos.some(
+        eachVideo => eachVideo.id === video.id,
+      )
+
+      if (isAlreadySaved) {
+        return null
+      }
+
+      return {
+        savedVideos: [...prevState.savedVideos, video],
+      }
+    })
+  }
+
+  removeVideo = id => {
+    this.setState(prevState => ({
+      savedVideos: prevState.savedVideos.filter(video => video.id !== id),
+    }))
+  }
+
+  isVideoSaved = id => {
+    const {savedVideos} = this.state
+    return savedVideos.some(video => video.id === id)
+  }
+
+  render() {
+    const {isDarkTheme, savedVideos} = this.state
+
+    return (
+      <ThemeContext.Provider
+        value={{
+          isDarkTheme,
+          toggleTheme: this.toggleTheme,
+        }}
+      >
+        <SavedVideosContext.Provider
+          value={{
+            savedVideos,
+            addVideo: this.addVideo,
+            removeVideo: this.removeVideo,
+            isVideoSaved: this.isVideoSaved,
+          }}
         >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+          <Switch>
+            <Route exact path="/login" component={Login} />
+
+            <ProtectedRoute exact path="/" component={Home} />
+            <ProtectedRoute exact path="/trending" component={Trending} />
+            <ProtectedRoute exact path="/gaming" component={Gaming} />
+            <ProtectedRoute
+              exact
+              path="/saved-videos"
+              component={SavedVideos}
+            />
+            <ProtectedRoute
+              exact
+              path="/videos/:id"
+              component={VideoItemDetails}
+            />
+
+            <Route exact path="/not-found" component={NotFound} />
+            <Redirect to="/not-found" />
+          </Switch>
+        </SavedVideosContext.Provider>
+      </ThemeContext.Provider>
+    )
+  }
 }
 
-export default App;
+export default App
